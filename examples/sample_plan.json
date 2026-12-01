@@ -1,0 +1,10 @@
+{
+  "duration": 4,
+  "keyframes": [
+    {"t": 0,    "y": 0},
+    {"t": 1.2,  "y": 60},
+    {"t": 1.21, "text": "Sale ends", "offset": -40},
+    {"t": 2.8,  "text": "Sale ends", "offset": 20},
+    {"t": 4,    "text": "Buy now", "offset": -280}
+  ]
+}
