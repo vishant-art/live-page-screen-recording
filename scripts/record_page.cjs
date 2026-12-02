@@ -86,7 +86,8 @@ const ease = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   if (a.help || !a.url || !a.plan || !a.out) { console.log(HELP); process.exit(a.help ? 0 : 2); }
 
   let chromium;
-  try { ({ chromium } = require('playwright')); }
+  // Look in the folder you run from as well as next to this script, so `npm i playwright` in your project works.
+  try { ({ chromium } = require(require.resolve('playwright', { paths: [process.cwd(), __dirname] }))); }
   catch { console.error('Playwright not found. Run: npm i playwright && npx playwright install chromium'); process.exit(1); }
 
   const plan = JSON.parse(fs.readFileSync(a.plan, 'utf8'));

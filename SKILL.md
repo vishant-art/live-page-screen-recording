@@ -13,7 +13,7 @@ Makes a clean, smooth video of one web page by rendering it in a headless browse
 - You want a scroll video of a landing page that lands on the offer at an exact moment.
 - The page has a countdown timer that must show the real time left.
 
-Pair it with `talking-head-ad-edit` for the speaker half, captions and the audio master.
+Pair it with [`talking-head-ad-edit`](https://github.com/vishant-art/talking-head-ad-edit) for the speaker half, captions and the audio master.
 
 ## Why not the screen recorder
 
@@ -24,7 +24,7 @@ The second reason is quality. A screen recorder captures at whatever moment the 
 ## Inputs you need
 
 - The page URL, and the exact text or element you want on screen at each moment (the headline, the price line, the buy button).
-- The speaker video, its transcript with word times, and the times of the words the page must match ("only ₹2,899" at 3.3 s). `talking-head-ad-edit` covers getting word times.
+- The speaker video, its transcript with word times, and the times of the words the page must match ("only ₹2,899" at 3.3 s). [`talking-head-ad-edit`](https://github.com/vishant-art/talking-head-ad-edit) covers getting word times.
 - The final layout: full 9:16, or a split with the page on top.
 - If the page has a countdown: the real end time of the offer, with time zone.
 - Node 18+, Playwright (`npm i playwright && npx playwright install chromium`), ffmpeg.
@@ -108,11 +108,11 @@ Page on top (1080x960), speaker below (a 1080x960 crop of the 9:16 take):
 
 ```bash
 ffmpeg -i page.mp4 -i speaker.mp4 -filter_complex \
- "[0:v]fps=30,scale=1080:960,setsar=1[top];[1:v]crop=1080:960:0:380,setsar=1[bot];[top][bot]vstack=inputs=2[v]" \
+ "[0:v]fps=30,scale=1080:960,setsar=1,tpad=stop_mode=clone:stop_duration=600[top];[1:v]crop=1080:960:0:380,setsar=1[bot];[top][bot]vstack=inputs=2[v]" \
  -map "[v]" -map 1:a -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -shortest split.mp4
 ```
 
-Change the crop `y` (380 here) so the speaker's face sits in the upper third of the bottom half and the chin is not cut. Captions go on the bottom half, a little below the split line, away from the mouth. Then mix and master the audio with `talking-head-ad-edit`.
+The page recording is usually shorter than the take (7.6 s against 24 s in the example below). `tpad` holds the page's last frame, and `-shortest` then ends the file when the speaker's audio ends, so the output is as long as the take. Change the crop `y` (380 here) so the speaker's face sits in the upper third of the bottom half and the chin is not cut. Captions go on the bottom half, a little below the split line, away from the mouth. Then mix and master the audio with [`talking-head-ad-edit`](https://github.com/vishant-art/talking-head-ad-edit).
 
 ## Common traps
 
@@ -134,7 +134,7 @@ A 24-second talking-head ad for a sale. The speaker says "it's ₹2,899 till Sun
 2. Plan: small drift 0-1.5 s; scroll toward the offer block until 3.29 s; hard cut at 3.30 s to "Sale ends" minus 75 px so the price and countdown fill the frame; slow drift down to the buy button by 7.6 s.
 3. Recorded with `--wait-text "Buy now" --countdown-end 2026-11-30T23:59:59+05:30 --hide "#chat"`. Output: 228 frames, 1080x960, 4 countdown fields set.
 4. Five frames checked: price ₹2,899 and MRP ₹3,999 match the live page on the export date; countdown reads 2 days and some hours, ticking.
-5. Stacked over the speaker take with the crop at y=380; captions on the bottom half. Mixed and mastered with `talking-head-ad-edit`.
+5. Stacked over the 24-second speaker take with the crop at y=380, the page's last frame held from 7.6 s to the end; captions on the bottom half. Mixed and mastered with [`talking-head-ad-edit`](https://github.com/vishant-art/talking-head-ad-edit).
 
 ## What good output looks like
 
